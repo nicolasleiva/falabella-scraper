@@ -1,0 +1,177 @@
+# Falabella Product Scraper
+
+Sistema completo de scraping y análisis de productos desde Falabella Chile utilizando Scrapy + Streamlit.
+
+## 🚀 Características
+
+- **Scraping avanzado** con Scrapy para extraer datos de Falabella
+- **Dashboard interactivo** con Streamlit para visualización de datos
+- **Análisis competitivo** por marca y posicionamiento
+- **Exportación de datos** en CSV y formatos JSON
+- **Búsqueda y filtrado** de productos con múltiples criterios
+- **Insights automáticos** sobre precios y promociones
+
+## 📁 Estructura del Proyecto
+
+```
+scraper/
+├── streamlit_app.py          # Dashboard interactivo
+├── falabella_spider.py       # Spider de Scrapy
+├── mcp_server.py             # Servidor MCP (opcional)
+├── scraping_results/         # Resultados de scraping
+├── requirements.txt          # Dependencias
+└── README.md                 # Este archivo
+```
+
+## 📦 Instalación
+
+### Requisitos
+- Python 3.8+
+- pip
+
+### Pasos
+
+1. Clonar el repositorio:
+```bash
+git clone https://github.com/yourusername/falabella-scraper.git
+cd falabella-scraper
+```
+
+2. Crear entorno virtual:
+```bash
+python -m venv .venv
+.venv\Scripts\activate  # Windows
+# o
+source .venv/bin/activate  # Linux/Mac
+```
+
+3. Instalar dependencias:
+```bash
+pip install -r requirements.txt
+```
+
+## 🎯 Uso
+
+### Ejecutar el Dashboard
+
+```bash
+streamlit run streamlit_app.py
+```
+
+Luego abre tu navegador en: `http://localhost:8501`
+
+### Funcionalidades del Dashboard
+
+#### 📊 Tab 1: Overview
+- Métricas principales de los productos
+- Distribución de marcas (Top 10)
+- Distribución de precios
+- Análisis de promociones vs productos regulares
+
+#### 🎯 Tab 2: Análisis por Query
+- Análisis detallado por búsqueda
+- Top 10 productos de cada query
+- Distribución de posiciones
+- Marcas más relevantes
+
+#### 📦 Tab 3: Búsqueda de Productos
+- Filtros avanzados (Query, Marca, Estado)
+- Búsqueda por SKU
+- Exportación de resultados en CSV
+
+#### 📈 Tab 4: Insights
+- Análisis competitivo por marca
+- Insights automáticos (mejores posiciones, precios)
+- Gráfico de correlación precio vs posición
+
+## 🔧 Configuración de Scraping
+
+En el sidebar del dashboard puedes:
+
+1. **Agregar queries** personalizadas
+2. **Configurar número de páginas** a scrapear (1-10)
+3. **Ejecutar scraping** con un clic
+4. **Seleccionar resultados** previos
+
+## 📊 Estructura de Datos
+
+Cada producto contiene:
+
+```json
+{
+  "query": "protector solar",
+  "position": 1,
+  "page": 1,
+  "scrape_timestamp": "2026-01-19T12:00:00",
+  "url": "https://www.falabella.com/...",
+  "product_code": "90012345",
+  "name": "Producto",
+  "brand": "Marca",
+  "price_current": 25990,
+  "discount_percentage": 15,
+  "is_promoted": true,
+  "has_discount": true,
+  "rating": 4.8,
+  "reviews_count": 342,
+  "seller": "Falabella",
+  "availability": "disponible"
+}
+```
+
+## 🐛 Solución de Problemas
+
+### El spider no extrae datos
+- Verifica que Falabella no esté bloqueando las requests
+- Aumenta `DOWNLOAD_DELAY` en el spider
+- Comprueba que tienes conexión a internet
+
+### Streamlit muestra datos en blanco
+- Ejecuta un scraping primero
+- Verifica que los archivos estén en `scraping_results/`
+- Recarga la página del dashboard
+
+### Errores de importación
+- Asegúrate de estar en el entorno virtual activado
+- Instala las dependencias: `pip install -r requirements.txt`
+
+## 📋 Requisitos de Software
+
+```
+scrapy==2.14.1
+streamlit==1.35.0
+pandas==2.2.0
+plotly==5.18.0
+```
+
+## 📝 Notas
+
+- El scraping respeta los términos de servicio de Falabella
+- Se implementan delays entre requests para no sobrecargar servidores
+- Los datos se guardan en formato JSONL para análisis posterior
+- Compatible con Windows, macOS y Linux
+
+## 🤝 Contribuciones
+
+Las contribuciones son bienvenidas. Por favor:
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/MiFeature`)
+3. Commit tus cambios (`git commit -m 'Add MiFeature'`)
+4. Push a la rama (`git push origin feature/MiFeature`)
+5. Abre un Pull Request
+
+## 📄 Licencia
+
+Este proyecto está bajo licencia MIT. Ver el archivo `LICENSE` para más detalles.
+
+## 👨‍💻 Autor
+
+Desarrollado por [Tu Nombre]
+
+## 📞 Soporte
+
+Para reportar problemas o sugerir mejoras, abre un issue en GitHub.
+
+---
+
+**Última actualización:** Enero 2026
